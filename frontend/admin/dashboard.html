@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard Admin - ULT</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/admin.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ========================================
+         SIDEBAR
+    ========================================= -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+
+                <div>
+                    <h2>ULT</h2>
+                    <span>Gestion universitaire</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-link active">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="etudiants.html" class="menu-link">
+
+                <i class="fa-solid fa-user-graduate"></i>
+
+                <span>Étudiants</span>
+
+            </a>
+
+
+            <a href="formations.html" class="menu-link">
+
+                <i class="fa-solid fa-book-open"></i>
+
+                <span>Formations</span>
+
+            </a>
+
+
+            <a href="inscriptions.html" class="menu-link">
+
+                <i class="fa-solid fa-file-signature"></i>
+
+                <span>Inscriptions</span>
+
+            </a>
+
+
+            <div class="menu-title">
+                STAGES
+            </div>
+
+
+            <a href="stages.html" class="menu-link">
+
+                <i class="fa-solid fa-briefcase"></i>
+
+                <span>Stages</span>
+
+            </a>
+
+
+            <a href="evaluations.html" class="menu-link">
+
+                <i class="fa-solid fa-star"></i>
+
+                <span>Évaluations</span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <div class="admin-user">
+
+                <div class="admin-avatar">
+
+                    <i class="fa-solid fa-user-shield"></i>
+
+                </div>
+
+                <div>
+
+                    <strong id="adminEmail">
+                        Administrateur
+                    </strong>
+
+                    <span>
+                        Compte administrateur
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button type="button" id="logoutButton" class="logout-button">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                <span>Déconnexion</span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ========================================
+         CONTENU PRINCIPAL
+    ========================================= -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div>
+
+                <span class="page-subtitle">
+                    Administration
+                </span>
+
+                <h1>
+                    Tableau de bord
+                </h1>
+
+            </div>
+
+
+            <div class="topbar-date">
+
+                <i class="fa-regular fa-calendar"></i>
+
+                <span id="currentDate">
+                    —
+                </span>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ========================================
+             MESSAGE BIENVENUE
+        ========================================= -->
+
+        <section class="welcome-card">
+
+            <div class="welcome-content">
+
+                <span>
+                    Bienvenue 👋
+                </span>
+
+                <h2>
+                    Espace d'administration ULT
+                </h2>
+
+                <p>
+                    Gérez les étudiants, les formations
+                    et les inscriptions universitaires.
+                </p>
+
+            </div>
+
+
+            <div class="welcome-icon">
+
+                <i class="fa-solid fa-building-columns"></i>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================================
+             STATISTIQUES
+        ========================================= -->
+
+        <section class="statistics">
+
+
+            <!-- ÉTUDIANTS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon students">
+
+                    <i class="fa-solid fa-user-graduate"></i>
+
+                </div>
+
+                <div class="stat-info">
+
+                    <span>
+                        Étudiants
+                    </span>
+
+                    <strong id="totalEtudiants">
+                        —
+                    </strong>
+
+                </div>
+
+                <a href="etudiants.html" class="stat-arrow">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- FORMATIONS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon formations">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                </div>
+
+                <div class="stat-info">
+
+                    <span>
+                        Formations
+                    </span>
+
+                    <strong id="totalFormations">
+                        —
+                    </strong>
+
+                </div>
+
+                <a href="formations.html" class="stat-arrow">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- INSCRIPTIONS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon inscriptions">
+
+                    <i class="fa-solid fa-file-signature"></i>
+
+                </div>
+
+                <div class="stat-info">
+
+                    <span>
+                        Inscriptions
+                    </span>
+
+                    <strong id="totalInscriptions">
+                        —
+                    </strong>
+
+                </div>
+
+                <a href="inscriptions.html" class="stat-arrow">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- STAGES -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon stages">
+
+                    <i class="fa-solid fa-briefcase"></i>
+
+                </div>
+
+                <div class="stat-info">
+
+                    <span>
+                        Stages
+                    </span>
+
+                    <strong>
+                        —
+                    </strong>
+
+                </div>
+
+                <a href="stages.html" class="stat-arrow">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ========================================
+             ACTIONS RAPIDES
+        ========================================= -->
+
+        <section class="quick-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>
+                        Actions rapides
+                    </h2>
+
+                    <p>
+                        Accédez rapidement aux fonctionnalités principales.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="quick-grid">
+
+
+                <a href="etudiants.html" class="quick-card">
+
+                    <div class="quick-icon students">
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Étudiants
+                        </h3>
+
+                        <p>
+                            Consulter et gérer les étudiants.
+                        </p>
+
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right arrow"></i>
+
+                </a>
+
+
+
+                <a href="formations.html" class="quick-card">
+
+                    <div class="quick-icon formations">
+
+                        <i class="fa-solid fa-book-open"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Formations
+                        </h3>
+
+                        <p>
+                            Consulter et gérer les formations.
+                        </p>
+
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right arrow"></i>
+
+                </a>
+
+
+
+                <a href="inscriptions.html" class="quick-card">
+
+                    <div class="quick-icon inscriptions">
+
+                        <i class="fa-solid fa-file-circle-plus"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Inscriptions
+                        </h3>
+
+                        <p>
+                            Consulter les inscriptions.
+                        </p>
+
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right arrow"></i>
+
+                </a>
+
+
+
+                <a href="evaluations.html" class="quick-card">
+
+                    <div class="quick-icon stages">
+
+                        <i class="fa-solid fa-star"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Évaluations des stages
+                        </h3>
+
+                        <p>
+                            Consulter les évaluations via l'API.
+                        </p>
+
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right arrow"></i>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- JavaScript -->
+
+    <script src="../js/admin.js"></script>
+
+</body>
+
+</html>

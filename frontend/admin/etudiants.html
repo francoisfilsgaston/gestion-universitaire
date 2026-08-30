@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Étudiants - Administration ULT</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/etudiants.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ========================================
+         SIDEBAR
+    ========================================= -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+
+                <div class="logo-text">
+
+                    <h2>ULT</h2>
+
+                    <span>
+                        Gestion universitaire
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MENU -->
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-link">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <a href="etudiants.html" class="menu-link active">
+
+                <i class="fa-solid fa-user-graduate"></i>
+
+                <span>
+                    Étudiants
+                </span>
+
+            </a>
+
+
+            <a href="formations.html" class="menu-link">
+
+                <i class="fa-solid fa-book-open"></i>
+
+                <span>
+                    Formations
+                </span>
+
+            </a>
+
+
+            <a href="inscriptions.html" class="menu-link">
+
+                <i class="fa-solid fa-file-signature"></i>
+
+                <span>
+                    Inscriptions
+                </span>
+
+            </a>
+
+
+            <div class="menu-title">
+                STAGES
+            </div>
+
+
+            <a href="stages.html" class="menu-link">
+
+                <i class="fa-solid fa-briefcase"></i>
+
+                <span>
+                    Stages
+                </span>
+
+            </a>
+
+
+            <a href="evaluations.html" class="menu-link">
+
+                <i class="fa-solid fa-star"></i>
+
+                <span>
+                    Évaluations
+                </span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- FOOTER -->
+
+        <div class="sidebar-footer">
+
+            <div class="admin-user">
+
+                <div class="admin-avatar">
+
+                    <i class="fa-solid fa-user-shield"></i>
+
+                </div>
+
+                <div>
+
+                    <strong id="adminEmail">
+                        Administrateur
+                    </strong>
+
+                    <span>
+                        Compte administrateur
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button type="button" id="logoutButton" class="logout-button">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                <span>
+                    Déconnexion
+                </span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ========================================
+         CONTENU PRINCIPAL
+    ========================================= -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <span class="page-subtitle">
+                    Administration
+                </span>
+
+                <h1>
+                    Gestion des étudiants
+                </h1>
+
+            </div>
+
+
+            <a href="dashboard.html" class="back-button">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+        </header>
+
+
+
+        <!-- ========================================
+             MESSAGE
+        ========================================= -->
+
+        <div id="message" class="message"></div>
+
+
+
+        <!-- ========================================
+             EN-TÊTE PAGE
+        ========================================= -->
+
+        <section class="page-card">
+
+
+            <div class="page-card-header">
+
+                <div>
+
+                    <div class="title-row">
+
+                        <div class="title-icon">
+
+                            <i class="fa-solid fa-user-graduate"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                Liste des étudiants
+                            </h2>
+
+                            <p>
+                                Consultez les étudiants enregistrés dans le système.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- AJOUT -->
+
+                <button type="button" id="addStudentButton" class="primary-button">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    <span>
+                        Ajouter un étudiant
+                    </span>
+
+                </button>
+
+            </div>
+
+
+
+            <!-- ========================================
+                 BARRE OUTILS
+            ========================================= -->
+
+            <div class="toolbar">
+
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="search" id="searchInput" placeholder="Rechercher par nom, prénom ou email..."
+                        autocomplete="off">
+
+                </div>
+
+
+                <div class="student-count">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <span>
+                        Total :
+                    </span>
+
+                    <strong id="studentCount">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ========================================
+                 TABLE
+            ========================================= -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                #
+                            </th>
+
+                            <th>
+                                Étudiant
+                            </th>
+
+                            <th>
+                                Email
+                            </th>
+
+                            <th>
+                                Téléphone
+                            </th>
+
+                            <th>
+                                Sexe
+                            </th>
+
+                            <th>
+                                Nationalité
+                            </th>
+
+                            <th>
+                                Date réservation
+                            </th>
+
+                            <th>
+                                Statut
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="studentsTableBody">
+
+                        <!--
+                            Les étudiants seront
+                            ajoutés par JavaScript.
+                        -->
+
+                    </tbody>
+
+                </table>
+
+
+                <!-- CHARGEMENT -->
+
+                <div id="loading" class="loading">
+
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+
+                    <span>
+                        Chargement des étudiants...
+                    </span>
+
+                </div>
+
+
+                <!-- AUCUN RÉSULTAT -->
+
+                <div id="emptyState" class="empty-state" hidden>
+
+                    <div class="empty-icon">
+
+                        <i class="fa-solid fa-user-graduate"></i>
+
+                    </div>
+
+                    <h3>
+                        Aucun étudiant trouvé
+                    </h3>
+
+                    <p>
+                        Aucun étudiant ne correspond à votre recherche.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- JavaScript -->
+
+    <script src="../js/etudiants.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Créer un compte | ULT</title>
+
+
+    <!-- ==============================
+         GOOGLE FONT
+    =============================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+
+    <!-- ==============================
+         FONT AWESOME
+    =============================== -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <!-- ==============================
+         CSS
+    =============================== -->
+
+    <link rel="stylesheet" href="../css/auth.css">
+
+</head>
+
+
+<body>
+
+
+    <main class="auth-container">
+
+
+        <!-- ==============================
+             PRÉSENTATION
+        =============================== -->
+
+        <section class="auth-presentation">
+
+
+            <div class="presentation-content">
+
+
+                <div class="university-icon">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                </div>
+
+
+                <h1>
+                    Université du Lac Tanganyika
+                </h1>
+
+
+                <p>
+                    Créez votre compte étudiant
+                    et commencez votre parcours
+                    universitaire.
+                </p>
+
+
+                <div class="presentation-features">
+
+
+                    <div class="feature">
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                        <span>
+                            Création rapide du compte
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <span>
+                            Compte sécurisé
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <i class="fa-solid fa-calendar-check"></i>
+
+                        <span>
+                            Réservation de votre place
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ==============================
+             FORMULAIRE
+        =============================== -->
+
+        <section class="auth-form-section">
+
+
+            <div class="auth-card">
+
+
+                <!-- HEADER -->
+
+                <div class="auth-header">
+
+
+                    <div class="mobile-logo">
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                    </div>
+
+
+                    <h2>
+                        Créer un compte
+                    </h2>
+
+
+                    <p>
+                        Inscrivez-vous pour commencer
+                    </p>
+
+
+                </div>
+
+
+
+                <!-- FORMULAIRE -->
+
+                <form id="inscriptionForm">
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+
+                        <label for="email">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                            Adresse email
+
+                        </label>
+
+
+                        <div class="input-wrapper">
+
+
+                            <i class="fa-solid fa-at input-icon"></i>
+
+
+                            <input type="email" id="email" name="email" placeholder="exemple@email.com"
+                                autocomplete="email" required>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- MOT DE PASSE -->
+
+                    <div class="form-group">
+
+
+                        <label for="password">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            Mot de passe
+
+                        </label>
+
+
+                        <div class="input-wrapper">
+
+
+                            <i class="fa-solid fa-key input-icon"></i>
+
+
+                            <input type="password" id="password" name="password" placeholder="Créer un mot de passe"
+                                autocomplete="new-password" required>
+
+
+                            <button type="button" id="togglePassword" class="toggle-password"
+                                aria-label="Afficher le mot de passe">
+
+                                <i class="fa-solid fa-eye"></i>
+
+                            </button>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- CONFIRMATION -->
+
+                    <div class="form-group">
+
+
+                        <label for="confirmPassword">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            Confirmer le mot de passe
+
+                        </label>
+
+
+                        <div class="input-wrapper">
+
+
+                            <i class="fa-solid fa-key input-icon"></i>
+
+
+                            <input type="password" id="confirmPassword" name="confirmPassword"
+                                placeholder="Confirmer votre mot de passe" autocomplete="new-password" required>
+
+
+                            <button type="button" id="toggleConfirmPassword" class="toggle-password"
+                                aria-label="Afficher le mot de passe">
+
+                                <i class="fa-solid fa-eye"></i>
+
+                            </button>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- MESSAGE -->
+
+                    <div id="message" class="message"></div>
+
+
+
+                    <!-- BOUTON -->
+
+                    <button type="submit" id="registerButton" class="btn-login">
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                        <span>
+                            Créer mon compte
+                        </span>
+
+                    </button>
+
+
+                </form>
+
+
+
+                <!-- FOOTER -->
+
+                <div class="auth-footer">
+
+
+                    <p>
+                        Vous avez déjà un compte ?
+                    </p>
+
+
+                    <a href="connexion.html">
+
+                        <i class="fa-solid fa-right-to-bracket"></i>
+
+                        Se connecter
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ==============================
+         JAVASCRIPT
+    =============================== -->
+
+    <script src="../js/register.js"></script>
+
+
+</body>
+
+</html>

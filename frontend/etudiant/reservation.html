@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ma réservation | ULT</title>
+
+
+    <!-- ==================================
+         GOOGLE FONT
+    =================================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+
+    <!-- ==================================
+         FONT AWESOME
+    =================================== -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <!-- ==================================
+         CSS
+    =================================== -->
+
+    <link rel="stylesheet" href="../css/reservation.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ==================================
+         HEADER
+    =================================== -->
+
+    <header class="header">
+
+
+        <div class="header-left">
+
+
+            <a href="accueil.html" class="back-button">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+            </a>
+
+
+            <div class="logo">
+
+                <i class="fa-solid fa-graduation-cap"></i>
+
+            </div>
+
+
+            <div>
+
+                <h1>
+                    Ma réservation
+                </h1>
+
+                <span>
+                    Espace étudiant
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+        <button id="logoutButton" class="logout-button">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            <span>
+                Déconnexion
+            </span>
+
+        </button>
+
+
+    </header>
+
+
+
+    <!-- ==================================
+         CONTENU
+    =================================== -->
+
+    <main class="container">
+
+
+        <!-- ==================================
+             CHARGEMENT
+        =================================== -->
+
+        <div id="loading" class="loading">
+
+            <i class="fa-solid fa-spinner fa-spin"></i>
+
+            <p>
+                Chargement de votre réservation...
+            </p>
+
+        </div>
+
+
+
+        <!-- ==================================
+             ERREUR
+        =================================== -->
+
+        <div id="errorMessage" class="error-message">
+
+            <i class="fa-solid fa-circle-exclamation"></i>
+
+            <p id="errorText"></p>
+
+        </div>
+
+
+
+        <!-- ==================================
+             CONTENU RÉSERVATION
+        =================================== -->
+
+        <section id="reservationContent" class="reservation-content">
+
+
+            <!-- ==================================
+                 SUCCÈS
+            =================================== -->
+
+            <div class="success-card">
+
+
+                <div class="success-icon">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
+
+
+                <h2>
+                    Place réservée avec succès !
+                </h2>
+
+
+                <p>
+
+                    Félicitations
+                    <strong id="studentName"></strong>.
+
+                    Votre demande de réservation
+                    a bien été enregistrée.
+
+                </p>
+
+
+            </div>
+
+
+
+            <!-- ==================================
+                 STATUT
+            =================================== -->
+
+            <div class="status-card">
+
+
+                <div class="card-title">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                    <div>
+
+                        <h3>
+                            État de votre réservation
+                        </h3>
+
+                        <span>
+                            Informations de réservation
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="status-container">
+
+
+                    <div class="status-item">
+
+
+                        <span class="label">
+                            Statut
+                        </span>
+
+
+                        <span id="reservationStatus" class="status-badge">
+
+                            Réservé
+
+                        </span>
+
+
+                    </div>
+
+
+                    <div class="status-item">
+
+
+                        <span class="label">
+                            Date de réservation
+                        </span>
+
+
+                        <strong id="reservationDate">
+                            —
+                        </strong>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ==================================
+                 INFORMATIONS ÉTUDIANT
+            =================================== -->
+
+            <div class="info-card">
+
+
+                <div class="card-title">
+
+                    <i class="fa-solid fa-user-graduate"></i>
+
+                    <div>
+
+                        <h3>
+                            Informations étudiant
+                        </h3>
+
+                        <span>
+                            Identité enregistrée
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-grid">
+
+
+                    <div>
+
+                        <span>
+                            Nom
+                        </span>
+
+                        <strong id="studentLastName">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Prénom
+                        </span>
+
+                        <strong id="studentFirstName">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ==================================
+                 INSTRUCTION
+            =================================== -->
+
+            <div class="instruction-card">
+
+
+                <div class="instruction-icon">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Prochaine étape
+                    </h3>
+
+
+                    <p>
+
+                        Votre place est maintenant
+                        réservée.
+
+                    </p>
+
+
+                    <p>
+
+                        Veuillez passer à l'université
+                        du <strong>05/12 au 05/03</strong>
+                        afin de finaliser votre
+                        inscription.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ==================================
+                 INSCRIPTION
+             ================================== -->
+
+            <div id="inscriptionCard" class="inscription-card">
+
+                <div class="card-title">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    <div>
+
+                        <h3>
+                            Inscription universitaire
+                        </h3>
+
+                        <span>
+                            Formation choisie
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-grid">
+
+
+                    <div>
+
+                        <span>
+                            Formation
+                        </span>
+
+                        <strong id="formation">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Niveau
+                        </span>
+
+                        <strong id="niveau">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Année académique
+                        </span>
+
+                        <strong id="annee">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Date d'inscription
+                        </span>
+
+                        <strong id="dateInscription">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <script src="../js/reservation.js"></script>
+
+</body>
+
+</html>

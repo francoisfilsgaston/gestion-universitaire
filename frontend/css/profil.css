@@ -1,0 +1,632 @@
+/* ========================================
+   RESET
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   VARIABLES
+======================================== */
+
+:root {
+
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+
+    --background: #f1f5f9;
+
+    --white: #ffffff;
+
+    --text: #1e293b;
+    --text-light: #64748b;
+
+    --border: #e2e8f0;
+
+    --success: #16a34a;
+    --danger: #dc2626;
+
+}
+
+
+/* ========================================
+   BODY
+======================================== */
+
+body {
+
+    font-family: "Poppins", sans-serif;
+
+    background: var(--background);
+
+    color: var(--text);
+
+    min-height: 100vh;
+
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.header {
+
+    height: 75px;
+
+    padding: 0 40px;
+
+    background: white;
+
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+
+.header-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+.back-button {
+
+    width: 38px;
+
+    height: 38px;
+
+    border-radius: 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: var(--text-light);
+
+    text-decoration: none;
+
+    transition: .2s;
+
+}
+
+
+.back-button:hover {
+
+    background: #f1f5f9;
+
+    color: var(--primary);
+
+}
+
+
+.logo {
+
+    width: 43px;
+
+    height: 43px;
+
+    border-radius: 11px;
+
+    background: var(--primary);
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+.header h1 {
+
+    font-size: 17px;
+
+}
+
+
+.header span {
+
+    font-size: 11px;
+
+    color: var(--text-light);
+
+}
+
+
+.logout-button {
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--danger);
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+}
+
+
+/* ========================================
+   CONTAINER
+======================================== */
+
+.container {
+
+    max-width: 900px;
+
+    margin: auto;
+
+    padding: 40px 20px 60px;
+
+}
+
+
+/* ========================================
+   INTRO
+======================================== */
+
+.page-intro {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.intro-icon {
+
+    width: 55px;
+
+    height: 55px;
+
+    border-radius: 14px;
+
+    background: #eff6ff;
+
+    color: var(--primary);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 23px;
+
+}
+
+
+.page-intro h2 {
+
+    font-size: 24px;
+
+}
+
+
+.page-intro p {
+
+    margin-top: 4px;
+
+    font-size: 13px;
+
+    color: var(--text-light);
+
+}
+
+
+/* ========================================
+   FORM CARD
+======================================== */
+
+.form-card {
+
+    background: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: 17px;
+
+    padding: 28px;
+
+}
+
+
+.card-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding-bottom: 20px;
+
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+
+.card-icon {
+
+    width: 43px;
+
+    height: 43px;
+
+    border-radius: 11px;
+
+    background: #eff6ff;
+
+    color: var(--primary);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+.card-header h3 {
+
+    font-size: 16px;
+
+}
+
+
+.card-header p {
+
+    color: var(--text-light);
+
+    font-size: 11px;
+
+}
+
+
+/* ========================================
+   FORM GRID
+======================================== */
+
+.form-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 20px;
+
+}
+
+
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+}
+
+
+.full-width {
+
+    grid-column: 1 / -1;
+
+}
+
+
+.form-group label {
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+}
+
+
+.form-group label i {
+
+    color: var(--primary);
+
+    width: 17px;
+
+}
+
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+
+    width: 100%;
+
+    padding: 12px 13px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 9px;
+
+    outline: none;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    color: var(--text);
+
+    background: white;
+
+    transition: .2s;
+
+}
+
+
+.form-group textarea {
+
+    resize: vertical;
+
+}
+
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, .10);
+
+}
+
+
+/* ========================================
+   MESSAGE
+======================================== */
+
+.message {
+
+    margin-top: 18px;
+
+    padding: 12px 15px;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+
+    display: none;
+
+}
+
+
+.message.success {
+
+    display: block;
+
+    background: #f0fdf4;
+
+    color: var(--success);
+
+    border: 1px solid #bbf7d0;
+
+}
+
+
+.message.error {
+
+    display: block;
+
+    background: #fef2f2;
+
+    color: var(--danger);
+
+    border: 1px solid #fecaca;
+
+}
+
+
+/* ========================================
+   NOTICE
+======================================== */
+
+.reservation-notice {
+
+    margin-top: 20px;
+
+    padding: 16px 18px;
+
+    border-radius: 12px;
+
+    background: #eff6ff;
+
+    color: #1e40af;
+
+    display: flex;
+
+    gap: 12px;
+
+    font-size: 13px;
+
+}
+
+
+.reservation-notice>i {
+
+    font-size: 19px;
+
+}
+
+
+.reservation-notice strong {
+
+    font-size: 13px;
+
+}
+
+
+.reservation-notice p {
+
+    margin-top: 3px;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+}
+
+
+/* ========================================
+   BUTTON
+======================================== */
+
+.save-button {
+
+    width: 100%;
+
+    margin-top: 20px;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: var(--primary);
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    transition: .2s;
+
+}
+
+
+.save-button:hover {
+
+    background: var(--primary-dark);
+
+}
+
+
+.save-button:disabled {
+
+    opacity: .7;
+
+    cursor: not-allowed;
+
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 650px) {
+
+    .header {
+
+        padding: 0 15px;
+
+    }
+
+
+    .logout-button {
+
+        font-size: 0;
+
+    }
+
+
+    .logout-button i {
+
+        font-size: 16px;
+
+    }
+
+
+    .container {
+
+        padding-top: 25px;
+
+    }
+
+
+    .form-card {
+
+        padding: 20px;
+
+    }
+
+
+    .form-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .full-width {
+
+        grid-column: auto;
+
+    }
+
+
+    .page-intro h2 {
+
+        font-size: 20px;
+
+    }
+
+}

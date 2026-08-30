@@ -1,0 +1,617 @@
+/* ========================================
+   RESET
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   VARIABLES
+======================================== */
+
+:root {
+
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+
+    --background: #f1f5f9;
+
+    --white: #ffffff;
+
+    --text: #1e293b;
+    --text-light: #64748b;
+
+    --border: #e2e8f0;
+
+}
+
+
+/* ========================================
+   BODY
+======================================== */
+
+body {
+
+    font-family: "Poppins", sans-serif;
+
+    background: var(--background);
+
+    color: var(--text);
+
+    min-height: 100vh;
+
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.header {
+
+    height: 75px;
+
+    padding: 0 40px;
+
+    background: white;
+
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+
+.header-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+.logo {
+
+    width: 45px;
+
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: var(--primary);
+
+    color: white;
+
+    font-size: 20px;
+
+}
+
+
+.header-left h1 {
+
+    font-size: 18px;
+
+    line-height: 1.2;
+
+}
+
+
+.header-left span {
+
+    color: var(--text-light);
+
+    font-size: 11px;
+
+}
+
+
+.header-right {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+
+}
+
+
+.student-name {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 14px;
+
+}
+
+
+.student-name i {
+
+    color: var(--primary);
+
+    font-size: 22px;
+
+}
+
+
+.logout-button {
+
+    border: none;
+
+    background: transparent;
+
+    color: #dc2626;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+}
+
+
+.logout-button:hover {
+
+    color: #b91c1c;
+
+}
+
+
+/* ========================================
+   CONTENU
+======================================== */
+
+.main-content {
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding: 40px;
+}
+
+
+/* ========================================
+   WELCOME CARD
+======================================== */
+
+.welcome-card {
+
+    min-height: 240px;
+
+    padding: 40px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(135deg,
+            #2563eb,
+            #1e40af);
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    overflow: hidden;
+
+}
+
+
+.welcome-text {
+
+    max-width: 700px;
+
+}
+
+
+.welcome-label {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.15);
+
+    font-size: 12px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.welcome-text h2 {
+
+    font-size: 32px;
+
+    margin-bottom: 12px;
+
+}
+
+
+.welcome-text>p {
+
+    font-size: 14px;
+
+    opacity: 0.9;
+
+    margin-bottom: 10px;
+
+}
+
+
+.important-message {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-weight: 500;
+
+}
+
+
+.welcome-icon {
+
+    width: 150px;
+
+    height: 150px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.10);
+
+    font-size: 75px;
+
+}
+
+
+/* ========================================
+   TITRE SECTION
+======================================== */
+
+.section-title {
+
+    margin: 40px 0 20px;
+
+}
+
+
+.section-title h2 {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 21px;
+
+}
+
+
+.section-title h2 i {
+
+    color: var(--primary);
+
+}
+
+
+.section-title p {
+
+    margin-top: 5px;
+
+    color: var(--text-light);
+
+    font-size: 13px;
+
+}
+
+
+/* ========================================
+   ACTIONS
+======================================== */
+
+.actions-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+
+}
+
+
+.action-card {
+
+    padding: 25px;
+
+    background: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    transition: 0.2s;
+
+}
+
+
+.action-card:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 30px rgba(15, 23, 42, 0.08);
+
+}
+
+
+.action-icon {
+
+    width: 52px;
+
+    height: 52px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background: #eff6ff;
+
+    color: var(--primary);
+
+    font-size: 22px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.reservation-icon {
+
+    background: #f0fdf4;
+
+    color: #16a34a;
+
+}
+
+
+.status-icon {
+
+    background: #fff7ed;
+
+    color: #ea580c;
+
+}
+
+
+.action-content h3 {
+
+    font-size: 17px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.action-content p {
+
+    color: var(--text-light);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    min-height: 42px;
+
+}
+
+
+.action-button {
+
+    margin-top: 18px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--primary);
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+
+.action-button:hover {
+
+    color: var(--primary-dark);
+
+}
+
+
+/* ========================================
+   INFORMATIONS
+======================================== */
+
+.info-card {
+
+    margin-top: 25px;
+
+    padding: 20px 25px;
+
+    background: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 15px;
+
+}
+
+
+.info-icon {
+
+    color: var(--primary);
+
+    font-size: 23px;
+
+}
+
+
+.info-card h3 {
+
+    font-size: 15px;
+
+    margin-bottom: 5px;
+
+}
+
+
+.info-card p {
+
+    color: var(--text-light);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
+
+    .actions-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .header {
+
+        padding: 0 20px;
+
+    }
+
+
+    .student-name span {
+
+        display: none;
+
+    }
+
+
+    .logout-button span {
+
+        display: none;
+
+    }
+
+
+    .main-content {
+
+        padding: 20px;
+
+    }
+
+
+    .welcome-card {
+
+        padding: 25px;
+
+    }
+
+
+    .welcome-text h2 {
+
+        font-size: 25px;
+
+    }
+
+
+    .welcome-icon {
+
+        display: none;
+
+    }
+
+
+    .actions-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}

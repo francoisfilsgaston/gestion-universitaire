@@ -1,0 +1,617 @@
+/* ========================================
+   RESET
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   VARIABLES
+======================================== */
+
+:root {
+
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+
+    --background: #f1f5f9;
+
+    --white: #ffffff;
+
+    --text: #1e293b;
+    --text-light: #64748b;
+
+    --border: #e2e8f0;
+
+    --success: #16a34a;
+    --success-light: #f0fdf4;
+
+    --warning: #d97706;
+    --warning-light: #fffbeb;
+
+    --danger: #dc2626;
+}
+
+
+/* ========================================
+   BODY
+======================================== */
+
+body {
+
+    font-family: "Poppins", sans-serif;
+
+    background: var(--background);
+
+    color: var(--text);
+
+    min-height: 100vh;
+
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.header {
+
+    height: 75px;
+
+    padding: 0 40px;
+
+    background: white;
+
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+
+.header-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+.back-button {
+
+    width: 38px;
+
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 10px;
+
+    color: var(--text-light);
+
+    text-decoration: none;
+
+}
+
+
+.back-button:hover {
+
+    background: #f1f5f9;
+
+    color: var(--primary);
+
+}
+
+
+.logo {
+
+    width: 43px;
+
+    height: 43px;
+
+    border-radius: 11px;
+
+    background: var(--primary);
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+.header h1 {
+
+    font-size: 17px;
+
+}
+
+
+.header span {
+
+    color: var(--text-light);
+
+    font-size: 11px;
+
+}
+
+
+.logout-button {
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--danger);
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+}
+
+
+/* ========================================
+   CONTAINER
+======================================== */
+
+.container {
+
+    max-width: 900px;
+
+    margin: auto;
+
+    padding: 40px 20px 60px;
+
+}
+
+
+/* ========================================
+   LOADING
+======================================== */
+
+.loading {
+
+    text-align: center;
+
+    padding: 70px 20px;
+
+    color: var(--text-light);
+
+}
+
+
+.loading i {
+
+    font-size: 30px;
+
+    color: var(--primary);
+
+    margin-bottom: 15px;
+
+}
+
+
+/* ========================================
+   ERROR
+======================================== */
+
+.error-message {
+
+    display: none;
+
+    padding: 20px;
+
+    background: #fef2f2;
+
+    border: 1px solid #fecaca;
+
+    color: var(--danger);
+
+    border-radius: 12px;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+.error-message i {
+
+    font-size: 22px;
+
+}
+
+
+/* ========================================
+   CONTENT
+======================================== */
+
+.reservation-content {
+
+    display: none;
+
+}
+
+
+/* ========================================
+   SUCCESS CARD
+======================================== */
+
+.success-card {
+
+    padding: 35px;
+
+    background:
+        linear-gradient(135deg,
+            #15803d,
+            #16a34a);
+
+    border-radius: 20px;
+
+    color: white;
+
+    text-align: center;
+
+    margin-bottom: 20px;
+
+}
+
+
+.success-icon {
+
+    font-size: 55px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.success-card h2 {
+
+    font-size: 25px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.success-card p {
+
+    font-size: 13px;
+
+    opacity: .95;
+
+    line-height: 1.7;
+
+}
+
+
+/* ========================================
+   CARDS
+======================================== */
+
+.status-card,
+.info-card,
+.inscription-card {
+
+    background: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    padding: 25px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.card-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding-bottom: 20px;
+
+    margin-bottom: 20px;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+
+.card-title>i {
+
+    width: 43px;
+
+    height: 43px;
+
+    border-radius: 11px;
+
+    background: #eff6ff;
+
+    color: var(--primary);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+.card-title h3 {
+
+    font-size: 16px;
+
+}
+
+
+.card-title span {
+
+    color: var(--text-light);
+
+    font-size: 11px;
+
+}
+
+
+/* ========================================
+   STATUS
+======================================== */
+
+.status-container {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 20px;
+
+}
+
+
+.status-item {
+
+    padding: 15px;
+
+    background: #f8fafc;
+
+    border-radius: 10px;
+
+}
+
+
+.label {
+
+    display: block;
+
+    color: var(--text-light);
+
+    font-size: 11px;
+
+    margin-bottom: 6px;
+
+}
+
+
+.status-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 5px 12px;
+
+    border-radius: 20px;
+
+    background: var(--success-light);
+
+    color: var(--success);
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+}
+
+
+/* ========================================
+   INFO GRID
+======================================== */
+
+.info-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 18px;
+
+}
+
+
+.info-grid>div {
+
+    padding: 15px;
+
+    background: #f8fafc;
+
+    border-radius: 10px;
+
+}
+
+
+.info-grid span {
+
+    display: block;
+
+    color: var(--text-light);
+
+    font-size: 11px;
+
+    margin-bottom: 5px;
+
+}
+
+
+.info-grid strong {
+
+    font-size: 13px;
+
+}
+
+
+/* ========================================
+   INSTRUCTION
+======================================== */
+
+.instruction-card {
+
+    display: flex;
+
+    gap: 15px;
+
+    padding: 20px;
+
+    margin-bottom: 20px;
+
+    background: var(--warning-light);
+
+    border: 1px solid #fde68a;
+
+    color: #92400e;
+
+    border-radius: 14px;
+
+}
+
+
+.instruction-icon {
+
+    font-size: 22px;
+
+}
+
+
+.instruction-card h3 {
+
+    font-size: 15px;
+
+    margin-bottom: 6px;
+
+}
+
+
+.instruction-card p {
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+
+/* ========================================
+   INSCRIPTION
+======================================== */
+
+.inscription-card {
+
+    border-left: 4px solid var(--primary);
+
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 650px) {
+
+    .header {
+
+        padding: 0 15px;
+
+    }
+
+
+    .logout-button span {
+
+        display: none;
+
+    }
+
+
+    .container {
+
+        padding-top: 25px;
+
+    }
+
+
+    .success-card {
+
+        padding: 25px 18px;
+
+    }
+
+
+    .success-card h2 {
+
+        font-size: 21px;
+
+    }
+
+
+    .status-container,
+    .info-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .status-card,
+    .info-card,
+    .inscription-card {
+
+        padding: 20px;
+
+    }
+
+}

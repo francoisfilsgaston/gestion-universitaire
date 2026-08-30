@@ -1,0 +1,632 @@
+/* ========================================
+   RESET
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   VARIABLES
+======================================== */
+
+:root {
+
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+
+    --background: #f1f5f9;
+
+    --white: #ffffff;
+
+    --text: #1e293b;
+    --text-light: #64748b;
+
+    --border: #e2e8f0;
+
+    --danger: #dc2626;
+    --success: #16a34a;
+
+}
+
+
+/* ========================================
+   BODY
+======================================== */
+
+body {
+
+    font-family: "Poppins", sans-serif;
+
+    min-height: 100vh;
+
+    background: var(--background);
+
+    color: var(--text);
+
+}
+
+
+/* ========================================
+   CONTAINER PRINCIPAL
+======================================== */
+
+.auth-container {
+
+    min-height: 100vh;
+
+    display: flex;
+
+}
+
+
+/* ========================================
+   PRÉSENTATION
+======================================== */
+
+.auth-presentation {
+
+    width: 50%;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 60px;
+
+    background:
+        linear-gradient(135deg,
+            #2563eb,
+            #1e40af);
+
+    color: white;
+
+}
+
+
+.presentation-content {
+
+    max-width: 500px;
+
+}
+
+
+.university-icon {
+
+    width: 80px;
+
+    height: 80px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-bottom: 30px;
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.15);
+
+    font-size: 38px;
+
+}
+
+
+.presentation-content h1 {
+
+    font-size: 38px;
+
+    line-height: 1.2;
+
+    margin-bottom: 20px;
+
+}
+
+
+.presentation-content>p {
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    opacity: 0.9;
+
+    margin-bottom: 40px;
+
+}
+
+
+/* ========================================
+   FEATURES
+======================================== */
+
+.presentation-features {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+
+}
+
+
+.feature {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    font-size: 15px;
+
+}
+
+
+.feature i {
+
+    width: 42px;
+
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.15);
+
+}
+
+
+/* ========================================
+   SECTION FORMULAIRE
+======================================== */
+
+.auth-form-section {
+
+    width: 50%;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 40px;
+
+}
+
+
+/* ========================================
+   CARTE
+======================================== */
+
+.auth-card {
+
+    width: 100%;
+
+    max-width: 460px;
+
+    background: var(--white);
+
+    padding: 45px;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 20px 50px rgba(15, 23, 42, 0.08);
+
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.auth-header {
+
+    text-align: center;
+
+    margin-bottom: 35px;
+
+}
+
+
+.mobile-logo {
+
+    width: 60px;
+
+    height: 60px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin: 0 auto 15px;
+
+    border-radius: 15px;
+
+    background: #eff6ff;
+
+    color: var(--primary);
+
+    font-size: 26px;
+
+}
+
+
+.auth-header h2 {
+
+    font-size: 27px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.auth-header p {
+
+    color: var(--text-light);
+
+    font-size: 14px;
+
+}
+
+
+/* ========================================
+   FORMULAIRE
+======================================== */
+
+.form-group {
+
+    margin-bottom: 22px;
+
+}
+
+
+.form-group label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin-bottom: 8px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+
+.form-group label i {
+
+    color: var(--primary);
+
+}
+
+
+/* ========================================
+   INPUT
+======================================== */
+
+.input-wrapper {
+
+    position: relative;
+
+}
+
+
+.input-icon {
+
+    position: absolute;
+
+    left: 15px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #94a3b8;
+
+    pointer-events: none;
+
+}
+
+
+.input-wrapper input {
+
+    width: 100%;
+
+    height: 50px;
+
+    padding: 0 45px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    outline: none;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    color: var(--text);
+
+    transition: 0.2s;
+
+}
+
+
+.input-wrapper input::placeholder {
+
+    color: #94a3b8;
+
+}
+
+
+.input-wrapper input:focus {
+
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.10);
+
+}
+
+
+/* ========================================
+   TOGGLE PASSWORD
+======================================== */
+
+.toggle-password {
+
+    position: absolute;
+
+    right: 13px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    border: none;
+
+    background: transparent;
+
+    color: #64748b;
+
+    cursor: pointer;
+
+    font-size: 15px;
+
+}
+
+
+.toggle-password:hover {
+
+    color: var(--primary);
+
+}
+
+
+/* ========================================
+   MESSAGE
+======================================== */
+
+.message {
+
+    display: none;
+
+    padding: 12px 14px;
+
+    margin-bottom: 18px;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+
+    text-align: center;
+
+}
+
+
+.message.error {
+
+    display: block;
+
+    background: #fef2f2;
+
+    color: var(--danger);
+
+    border: 1px solid #fecaca;
+
+}
+
+
+.message.success {
+
+    display: block;
+
+    background: #f0fdf4;
+
+    color: var(--success);
+
+    border: 1px solid #bbf7d0;
+
+}
+
+
+/* ========================================
+   BOUTON
+======================================== */
+
+.btn-login {
+
+    width: 100%;
+
+    height: 50px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: var(--primary);
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+
+.btn-login:hover {
+
+    background: var(--primary-dark);
+
+    transform: translateY(-1px);
+
+}
+
+
+.btn-login:disabled {
+
+    opacity: 0.7;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.auth-footer {
+
+    margin-top: 28px;
+
+    padding-top: 23px;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+
+}
+
+
+.auth-footer p {
+
+    color: var(--text-light);
+
+    font-size: 13px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.auth-footer a {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: var(--primary);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+}
+
+
+.auth-footer a:hover {
+
+    color: var(--primary-dark);
+
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
+
+    .auth-presentation {
+
+        display: none;
+
+    }
+
+
+    .auth-form-section {
+
+        width: 100%;
+
+        padding: 25px;
+
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .auth-form-section {
+
+        padding: 15px;
+
+    }
+
+
+    .auth-card {
+
+        padding: 30px 22px;
+
+    }
+
+}
