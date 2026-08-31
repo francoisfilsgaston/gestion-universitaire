@@ -167,6 +167,35 @@ $sql = "
     SELECT id
     FROM inscriptions
     WHERE etudiant_id = ?
+    AND annee = ?
+    LIMIT 1
+";
+
+$stmt = $pdo->prepare($sql);
+
+$stmt->execute([
+    $etudiantId,
+    $annee
+]);
+
+
+if ($stmt->fetch()) {
+
+    http_response_code(409);
+
+    echo json_encode([
+        "success" => false,
+        "message" => "Cet étudiant est déjà inscrit pour l'année académique {$annee}. Une seule inscription est autorisée par étudiant et par année."
+    ]);
+
+    exit;
+}
+
+
+$sql = "
+    SELECT id
+    FROM inscriptions
+    WHERE etudiant_id = ?
     AND formation_id = ?
     AND annee = ?
     LIMIT 1

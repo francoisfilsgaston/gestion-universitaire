@@ -20,141 +20,107 @@
 
 <body>
 
+    <aside class="sidebar">
 
-    <!-- ========================================
-     HEADER
-======================================== -->
-
-    <header class="header">
-
-        <div class="header-left">
+        <div class="sidebar-header">
 
             <div class="logo">
 
-                <i class="fa-solid fa-graduation-cap"></i>
+                <div class="logo-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
 
-            </div>
-
-            <div>
-
-                <h1>Université du Lac Tanganyika</h1>
-
-                <span>Administration universitaire</span>
+                <div>
+                    <h2>ULT</h2>
+                    <span>Gestion universitaire</span>
+                </div>
 
             </div>
 
         </div>
 
 
-        <button id="logoutButton" class="logout-btn">
+        <nav class="sidebar-menu">
 
-            <i class="fa-solid fa-right-from-bracket"></i>
+            <a href="dashboard.html" class="menu-link">
 
-            Déconnexion
+                <i class="fa-solid fa-chart-line"></i>
 
-        </button>
+                <span>Dashboard</span>
 
-    </header>
-
-
-
-    <!-- ========================================
-     CONTENU
-======================================== -->
-
-    <main class="container">
+            </a>
 
 
-        <!-- RETOUR -->
+            <a href="etudiants.html" class="menu-link">
 
-        <a href="dashboard.html" class="back-link">
+                <i class="fa-solid fa-user-graduate"></i>
 
-            <i class="fa-solid fa-arrow-left"></i>
+                <span>Étudiants</span>
 
-            Retour au dashboard
-
-        </a>
+            </a>
 
 
+            <a href="formations.html" class="menu-link active">
 
-        <!-- TITRE -->
+                <i class="fa-solid fa-book-open"></i>
 
-        <div class="page-header">
+                <span>Formations</span>
 
-            <div class="title-container">
+            </a>
 
-                <div class="title-icon">
 
-                    <i class="fa-solid fa-book-open"></i>
+            <a href="inscriptions.html" class="menu-link">
+
+                <i class="fa-solid fa-file-signature"></i>
+
+                <span>Inscriptions</span>
+
+            </a>
+
+
+            <div class="menu-title">
+                STAGES
+            </div>
+
+
+            <a href="stages.html" class="menu-link">
+
+                <i class="fa-solid fa-briefcase"></i>
+
+                <span>Stages</span>
+
+            </a>
+
+
+            <a href="evaluations.html" class="menu-link">
+
+                <i class="fa-solid fa-star"></i>
+
+                <span>Évaluations</span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <div class="admin-user">
+
+                <div class="admin-avatar">
+
+                    <i class="fa-solid fa-user-shield"></i>
 
                 </div>
 
                 <div>
 
-                    <h2>Gestion des formations</h2>
+                    <strong id="adminEmail">
+                        Administrateur
+                    </strong>
 
-                    <p>
-                        Ajoutez et gérez les formations proposées par l'université.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <button id="openAddButton" class="btn btn-primary">
-
-                <i class="fa-solid fa-plus"></i>
-
-                Ajouter une formation
-
-            </button>
-
-        </div>
-
-
-
-        <!-- MESSAGE -->
-
-        <div id="message" class="message">
-        </div>
-
-
-
-        <!-- ========================================
-         RECHERCHE
-    ======================================== -->
-
-        <div class="search-container">
-
-            <i class="fa-solid fa-magnifying-glass"></i>
-
-            <input type="text" id="searchInput" placeholder="Rechercher une formation ou un niveau...">
-
-        </div>
-
-
-
-        <!-- ========================================
-         TABLEAU
-    ======================================== -->
-
-        <div class="table-card">
-
-            <div class="table-header">
-
-                <div>
-
-                    <h3>
-
-                        <i class="fa-solid fa-list"></i>
-
-                        Liste des formations
-
-                    </h3>
-
-                    <span id="formationCount">
-                        0 formation
+                    <span>
+                        Compte administrateur
                     </span>
 
                 </div>
@@ -162,53 +128,209 @@
             </div>
 
 
-            <div class="table-wrapper">
+            <button type="button" id="logoutButton" class="logout-button">
 
-                <table>
+                <i class="fa-solid fa-right-from-bracket"></i>
 
-                    <thead>
+                <span>
+                    Déconnexion
+                </span>
 
-                        <tr>
-
-                            <th>ID</th>
-
-                            <th>Formation</th>
-
-                            <th>Niveau</th>
-
-                            <th>Description</th>
-
-                            <th>Actions</th>
-
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody id="formationsBody">
-
-                        <tr>
-
-                            <td colspan="5" class="loading">
-
-                                <i class="fa-solid fa-spinner fa-spin"></i>
-
-                                Chargement des formations...
-
-                            </td>
-
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
+            </button>
 
         </div>
 
+    </aside>
 
-    </main>
+
+    <div class="page-shell">
+
+        <header class="header">
+
+            <div class="header-left">
+
+                <div class="logo">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                </div>
+
+                <div>
+
+                    <h1>Université du Lac Tanganyika</h1>
+
+                    <span>Administration universitaire</span>
+
+                </div>
+
+            </div>
+
+
+            <button id="logoutButton" class="logout-btn">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Déconnexion
+
+            </button>
+
+        </header>
+
+
+
+        <!-- ========================================
+         CONTENU
+    ======================================== -->
+
+        <main class="container">
+
+
+            <!-- RETOUR -->
+
+            <a href="dashboard.html" class="back-link">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Retour au dashboard
+
+            </a>
+
+
+
+            <!-- TITRE -->
+
+            <div class="page-header">
+
+                <div class="title-container">
+
+                    <div class="title-icon">
+
+                        <i class="fa-solid fa-book-open"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2>Gestion des formations</h2>
+
+                        <p>
+                            Ajoutez et gérez les formations proposées par l'université.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <button id="openAddButton" class="btn btn-primary">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Ajouter une formation
+
+                </button>
+
+            </div>
+
+
+
+            <!-- MESSAGE -->
+
+            <div id="message" class="message">
+            </div>
+
+
+
+            <!-- ========================================
+         RECHERCHE
+    ======================================== -->
+
+            <div class="search-container">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="text" id="searchInput" placeholder="Rechercher une formation ou un niveau...">
+
+            </div>
+
+
+
+            <!-- ========================================
+         TABLEAU
+    ======================================== -->
+
+            <div class="table-card">
+
+                <div class="table-header">
+
+                    <div>
+
+                        <h3>
+
+                            <i class="fa-solid fa-list"></i>
+
+                            Liste des formations
+
+                        </h3>
+
+                        <span id="formationCount">
+                            0 formation
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+
+                                <th>Formation</th>
+
+                                <th>Niveau</th>
+
+                                <th>Description</th>
+
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="formationsBody">
+
+                            <tr>
+
+                                <td colspan="5" class="loading">
+
+                                    <i class="fa-solid fa-spinner fa-spin"></i>
+
+                                    Chargement des formations...
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+        </main>
+
+    </div>
 
 
 

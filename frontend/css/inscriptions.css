@@ -430,6 +430,12 @@ body {
 }
 
 
+.search-select-input {
+
+    margin-bottom: 10px;
+}
+
+
 .form-group input:focus,
 .form-group select:focus {
 

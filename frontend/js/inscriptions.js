@@ -48,8 +48,14 @@ const inscriptionId =
 const etudiantSelect =
     document.getElementById("etudiant");
 
+const etudiantSearchInput =
+    document.getElementById("etudiantSearch");
+
 const formationSelect =
     document.getElementById("formation");
+
+const formationSearchInput =
+    document.getElementById("formationSearch");
 
 const anneeInput =
     document.getElementById("annee");
@@ -149,6 +155,115 @@ let toutesLesInscriptions = [];
 
 
 // ========================================
+// VÉRIFIER SI UN ÉTUDIANT EST DÉJÀ INSCRIT
+// ========================================
+
+function etudiantDejaInscritPourAnnee(
+    etudiantId,
+    annee,
+    inscriptionIdExclue = null
+) {
+
+    if (!etudiantId || !annee) {
+
+        return false;
+
+    }
+
+    const anneeNormale =
+        String(annee).trim();
+
+    return toutesLesInscriptions.some(
+        inscription => {
+
+            const memeEtudiant =
+                Number(inscription.etudiant_id) === Number(etudiantId);
+
+            const memeAnnee =
+                String(inscription.annee).trim() === anneeNormale;
+
+            const estMemeInscription =
+                inscriptionIdExclue !== null &&
+                Number(inscription.id) === Number(inscriptionIdExclue);
+
+            return memeEtudiant && memeAnnee && !estMemeInscription;
+
+        }
+    );
+
+}
+
+
+// ========================================
+// FILTRER LES OPTIONS D'UN SELECT
+// ========================================
+
+function filtrerOptionsSelect(
+    selectElement,
+    searchInput
+) {
+
+    const recherche =
+        searchInput.value
+            .trim()
+            .toLowerCase();
+
+    let premierResultat = null;
+
+    Array.from(
+        selectElement.options
+    ).forEach(
+        option => {
+
+            if (!option.value) {
+
+                option.hidden = false;
+                return;
+
+            }
+
+            const texte =
+                option.textContent
+                    .toLowerCase();
+
+            const correspond =
+                !recherche ||
+                texte.includes(recherche);
+
+            option.hidden = !correspond;
+
+            if (
+                correspond &&
+                !premierResultat
+            ) {
+
+                premierResultat = option;
+
+            }
+
+        }
+    );
+
+
+    if (recherche && premierResultat) {
+
+        selectElement.value =
+            premierResultat.value;
+
+    } else if (!recherche) {
+
+        selectElement.value = "";
+
+    } else {
+
+        selectElement.value = "";
+
+    }
+
+}
+
+
+// ========================================
 // CHARGER LES ÉTUDIANTS
 // ========================================
 
@@ -212,6 +327,12 @@ async function chargerEtudiants() {
                 );
 
             }
+        );
+
+        etudiantSearchInput.value = "";
+        filtrerOptionsSelect(
+            etudiantSelect,
+            etudiantSearchInput
         );
 
 
@@ -296,6 +417,12 @@ async function chargerFormations() {
                 );
 
             }
+        );
+
+        formationSearchInput.value = "";
+        filtrerOptionsSelect(
+            formationSelect,
+            formationSearchInput
         );
 
 
@@ -617,6 +744,24 @@ inscriptionForm.addEventListener(
         }
 
 
+        if (
+            etudiantDejaInscritPourAnnee(
+                etudiantId,
+                annee,
+                id || null
+            )
+        ) {
+
+            afficherMessage(
+                `Cet étudiant est déjà inscrit pour l'année académique ${annee}. Une seule inscription est autorisée par étudiant et par année.`,
+                "error"
+            );
+
+            return;
+
+        }
+
+
         saveBtn.disabled = true;
 
         saveBtn.innerHTML = `
@@ -875,6 +1020,18 @@ function resetForm() {
     inscriptionForm.reset();
 
     inscriptionId.value = "";
+    etudiantSearchInput.value = "";
+    formationSearchInput.value = "";
+
+    filtrerOptionsSelect(
+        etudiantSelect,
+        etudiantSearchInput
+    );
+
+    filtrerOptionsSelect(
+        formationSelect,
+        formationSearchInput
+    );
 
 
     formTitle.innerHTML = `
@@ -987,6 +1144,35 @@ window.supprimerInscription =
         }
 
     };
+
+
+// ========================================
+// RECHERCHE DANS LES LISTES
+// ========================================
+
+etudiantSearchInput.addEventListener(
+    "input",
+    function () {
+
+        filtrerOptionsSelect(
+            etudiantSelect,
+            etudiantSearchInput
+        );
+
+    }
+);
+
+formationSearchInput.addEventListener(
+    "input",
+    function () {
+
+        filtrerOptionsSelect(
+            formationSelect,
+            formationSearchInput
+        );
+
+    }
+);
 
 
 // ========================================
@@ -1141,7 +1327,7 @@ logoutBtn.addEventListener(
 
 
         window.location.href =
-            "../index.html";
+            "../pages/connexion.html";
 
     }
 );
