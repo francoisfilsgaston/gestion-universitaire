@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Formations - ULT</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/formations.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ========================================
+     HEADER
+======================================== -->
+
+    <header class="header">
+
+        <div class="header-left">
+
+            <div class="logo">
+
+                <i class="fa-solid fa-graduation-cap"></i>
+
+            </div>
+
+            <div>
+
+                <h1>Université du Lac Tanganyika</h1>
+
+                <span>Administration universitaire</span>
+
+            </div>
+
+        </div>
+
+
+        <button id="logoutButton" class="logout-btn">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Déconnexion
+
+        </button>
+
+    </header>
+
+
+
+    <!-- ========================================
+     CONTENU
+======================================== -->
+
+    <main class="container">
+
+
+        <!-- RETOUR -->
+
+        <a href="dashboard.html" class="back-link">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Retour au dashboard
+
+        </a>
+
+
+
+        <!-- TITRE -->
+
+        <div class="page-header">
+
+            <div class="title-container">
+
+                <div class="title-icon">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Gestion des formations</h2>
+
+                    <p>
+                        Ajoutez et gérez les formations proposées par l'université.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <button id="openAddButton" class="btn btn-primary">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Ajouter une formation
+
+            </button>
+
+        </div>
+
+
+
+        <!-- MESSAGE -->
+
+        <div id="message" class="message">
+        </div>
+
+
+
+        <!-- ========================================
+         RECHERCHE
+    ======================================== -->
+
+        <div class="search-container">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="text" id="searchInput" placeholder="Rechercher une formation ou un niveau...">
+
+        </div>
+
+
+
+        <!-- ========================================
+         TABLEAU
+    ======================================== -->
+
+        <div class="table-card">
+
+            <div class="table-header">
+
+                <div>
+
+                    <h3>
+
+                        <i class="fa-solid fa-list"></i>
+
+                        Liste des formations
+
+                    </h3>
+
+                    <span id="formationCount">
+                        0 formation
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Formation</th>
+
+                            <th>Niveau</th>
+
+                            <th>Description</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="formationsBody">
+
+                        <tr>
+
+                            <td colspan="5" class="loading">
+
+                                <i class="fa-solid fa-spinner fa-spin"></i>
+
+                                Chargement des formations...
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- ========================================
+     MODAL FORMATION
+======================================== -->
+
+    <div id="formationModal" class="modal-overlay">
+
+
+        <div class="modal">
+
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h3 id="modalTitle">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Ajouter une formation
+
+                    </h3>
+
+                    <p>
+                        Remplissez les informations de la formation.
+                    </p>
+
+                </div>
+
+
+                <button id="closeModalButton" class="close-modal">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+
+
+            <!-- FORMULAIRE -->
+
+            <form id="formationForm">
+
+
+                <!-- ID CACHÉ -->
+
+                <input type="hidden" id="formationId">
+
+
+
+                <!-- NOM -->
+
+                <div class="form-group">
+
+                    <label for="nom_formation">
+
+                        <i class="fa-solid fa-book"></i>
+
+                        Nom de la formation
+
+                    </label>
+
+                    <input type="text" id="nom_formation" placeholder="Ex. Génie Informatique" required>
+
+                </div>
+
+
+
+                <!-- NIVEAU -->
+
+                <div class="form-group">
+
+                    <label for="niveau">
+
+                        <i class="fa-solid fa-layer-group"></i>
+
+                        Niveau
+
+                    </label>
+
+                    <input type="text" id="niveau" placeholder="Ex. Bac 1" required>
+
+                </div>
+
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="form-group">
+
+                    <label for="description">
+
+                        <i class="fa-solid fa-align-left"></i>
+
+                        Description
+
+                    </label>
+
+                    <textarea id="description" rows="5" placeholder="Description de la formation...">
+                </textarea>
+
+                </div>
+
+
+
+                <!-- ACTIONS -->
+
+                <div class="modal-actions">
+
+                    <button type="button" id="cancelButton" class="btn btn-secondary">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                        Annuler
+
+                    </button>
+
+
+                    <button type="submit" id="saveButton" class="btn btn-primary">
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+
+                        Enregistrer
+
+                    </button>
+
+                </div>
+
+
+            </form>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ========================================
+     MODAL CONFIRMATION SUPPRESSION
+======================================== -->
+
+    <div id="deleteModal" class="modal-overlay">
+
+
+        <div class="confirm-modal">
+
+
+            <div class="delete-icon">
+
+                <i class="fa-solid fa-trash"></i>
+
+            </div>
+
+
+            <h3>Supprimer la formation ?</h3>
+
+
+            <p>
+                Cette action est définitive.
+                Voulez-vous vraiment supprimer cette formation ?
+            </p>
+
+
+            <div class="modal-actions">
+
+                <button id="cancelDeleteButton" class="btn btn-secondary">
+
+                    Annuler
+
+                </button>
+
+
+                <button id="confirmDeleteButton" class="btn btn-danger">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                    Supprimer
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <script src="../js/formations.js"></script>
+
+</body>
+
+</html>
