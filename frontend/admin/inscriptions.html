@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestion des inscriptions - ULT</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/inscriptions.css">
+</head>
+
+<body>
+
+    <!-- ==============================
+         SIDEBAR
+    =============================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <div>
+                <h2>ULT</h2>
+                <span>Administration</span>
+            </div>
+        </div>
+
+
+        <nav class="menu">
+
+            <a href="./dashboard.html">
+                <i class="fa-solid fa-gauge-high"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="./etudiants.html">
+                <i class="fa-solid fa-user-graduate"></i>
+                <span>Étudiants</span>
+            </a>
+
+            <a href="./formations.html">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Formations</span>
+            </a>
+
+            <a href="./inscriptions.html" class="active">
+                <i class="fa-solid fa-file-signature"></i>
+                <span>Inscriptions</span>
+            </a>
+
+            <a href="./stages.html">
+                <i class="fa-solid fa-briefcase"></i>
+                <span>Consulter stages</span>
+            </a>
+
+        </nav>
+
+
+        <button class="logout-btn" id="logoutBtn">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            <span>Déconnexion</span>
+
+        </button>
+
+    </aside>
+
+
+    <!-- ==============================
+         CONTENU PRINCIPAL
+    =============================== -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>
+                    <i class="fa-solid fa-file-signature"></i>
+                    Gestion des inscriptions
+                </h1>
+
+                <p>
+                    Gérez les inscriptions des étudiants à l'ULT.
+                </p>
+
+            </div>
+
+
+            <div class="admin-info">
+
+                <div class="admin-avatar">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div>
+                    <strong>Administrateur</strong>
+                    <small id="adminEmail"></small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ==============================
+             MESSAGE
+        =============================== -->
+
+        <div id="message" class="message"></div>
+
+
+        <!-- ==============================
+             FORMULAIRE
+        =============================== -->
+
+        <section class="card form-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2 id="formTitle">
+
+                        <i class="fa-solid fa-plus-circle"></i>
+
+                        Ajouter une inscription
+
+                    </h2>
+
+                    <p>
+                        Sélectionnez un étudiant et une formation.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form id="inscriptionForm">
+
+                <input type="hidden" id="inscriptionId">
+
+
+                <div class="form-grid">
+
+                    <!-- ÉTUDIANT -->
+
+                    <div class="form-group">
+
+                        <label for="etudiant">
+
+                            <i class="fa-solid fa-user-graduate"></i>
+
+                            Étudiant
+
+                        </label>
+
+                        <select id="etudiant" required>
+
+                            <option value="">
+                                -- Sélectionner un étudiant --
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- FORMATION -->
+
+                    <div class="form-group">
+
+                        <label for="formation">
+
+                            <i class="fa-solid fa-book-open"></i>
+
+                            Formation
+
+                        </label>
+
+                        <select id="formation" required>
+
+                            <option value="">
+                                -- Sélectionner une formation --
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- ANNÉE -->
+
+                    <div class="form-group">
+
+                        <label for="annee">
+
+                            <i class="fa-solid fa-calendar-days"></i>
+
+                            Année académique
+
+                        </label>
+
+                        <input type="text" id="annee" placeholder="Ex : 2026-2027" required>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button type="submit" class="btn btn-primary" id="saveBtn">
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+
+                        <span>Enregistrer</span>
+
+                    </button>
+
+
+                    <button type="button" class="btn btn-secondary hidden" id="cancelBtn">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                        Annuler
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- ==============================
+             LISTE
+        =============================== -->
+
+        <section class="card">
+
+            <div class="card-header list-header">
+
+                <div>
+
+                    <h2>
+
+                        <i class="fa-solid fa-list"></i>
+
+                        Liste des inscriptions
+
+                    </h2>
+
+                    <p id="totalInscriptions">
+                        Chargement...
+                    </p>
+
+                </div>
+
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="text" id="searchInput" placeholder="Rechercher...">
+
+                </div>
+
+            </div>
+
+
+            <!-- TABLE -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Étudiant</th>
+
+                            <th>Email</th>
+
+                            <th>Téléphone</th>
+
+                            <th>Formation</th>
+
+                            <th>Niveau</th>
+
+                            <th>Année</th>
+
+                            <th>Date</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="inscriptionsTable">
+
+                        <tr>
+
+                            <td colspan="9" class="loading">
+
+                                <i class="fa-solid fa-spinner fa-spin"></i>
+
+                                Chargement des inscriptions...
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==============================
+         JAVASCRIPT
+    =============================== -->
+
+    <script src="../js/inscriptions.js"></script>
+
+</body>
+
+</html>
