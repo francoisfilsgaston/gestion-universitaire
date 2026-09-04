@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Évaluations - Gestion universitaire</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../css/evaluations.css">
+    <link rel="stylesheet" href="../../css/admin-menu.css">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <div>
+                <h2>Gestion</h2>
+                <span>Universitaire</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-item">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="etudiants.html" class="menu-item">
+                <i class="fa-solid fa-user-graduate"></i>
+                <span>Étudiants</span>
+            </a>
+
+            <a href="formations.html" class="menu-item">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Formations</span>
+            </a>
+
+            <a href="inscriptions.html" class="menu-item">
+                <i class="fa-solid fa-file-signature"></i>
+                <span>Inscriptions</span>
+            </a>
+
+            <a href="stages.html" class="menu-item">
+                <i class="fa-solid fa-briefcase"></i>
+                <span>Stages</span>
+            </a>
+
+            <a href="evaluations.html" class="menu-item active">
+                <i class="fa-solid fa-star"></i>
+                <span>Évaluations</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <button id="logoutBtn" class="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Déconnexion</span>
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div class="page-title">
+                <h1>Évaluations</h1>
+                <p>Consultez les évaluations des stages des étudiants</p>
+            </div>
+
+            <div class="admin-profile">
+
+                <div class="notification">
+                    <i class="fa-regular fa-bell"></i>
+                </div>
+
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="profile-info">
+                    <strong id="adminName">Administrateur</strong>
+                    <span>Administrateur</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= CONTENT ================= -->
+        <section class="content">
+
+            <!-- STATISTIQUES -->
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+
+                    <div>
+                        <span>Total évaluations</span>
+                        <strong id="totalEvaluations">0</strong>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div>
+                        <span>Note moyenne</span>
+                        <strong id="moyenneNote">0.00 / 20</strong>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+
+                    <div>
+                        <span>Meilleure note</span>
+                        <strong id="meilleureNote">0.00 / 20</strong>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- BARRE D'ACTIONS -->
+            <div class="toolbar">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="text" id="searchInput"
+                        placeholder="Rechercher un étudiant, une entreprise ou un sujet...">
+                </div>
+
+                <button id="refreshBtn" class="btn-refresh">
+                    <i class="fa-solid fa-rotate"></i>
+                    Actualiser
+                </button>
+
+            </div>
+
+
+            <!-- TABLEAU -->
+            <div class="table-card">
+
+                <div class="table-header">
+                    <div>
+                        <h2>Liste des évaluations</h2>
+                        <p id="resultCount">0 évaluation</p>
+                    </div>
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Sujet du stage</th>
+                                <th>Étudiant</th>
+                                <th>Entreprise</th>
+                                <th>Encadreur</th>
+                                <th>Note</th>
+                                <th>Appréciation</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="evaluationsTableBody">
+
+                            <tr>
+                                <td colspan="7" class="loading">
+                                    <i class="fa-solid fa-spinner fa-spin"></i>
+                                    Chargement des évaluations...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- NOTIFICATION -->
+    <div id="notification" class="notification-box">
+        <i id="notificationIcon" class="fa-solid fa-circle-check"></i>
+        <span id="notificationMessage"></span>
+    </div>
+
+
+    <!-- JS -->
+    <script src="../../js/evaluations.js"></script>
+
+</body>
+
+</html>

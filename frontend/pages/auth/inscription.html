@@ -7,9 +7,13 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Connexion | ULT</title>
+    <title>Créer un compte | ULT</title>
 
-    <!-- Google Font -->
+
+    <!-- ==============================
+         GOOGLE FONT
+    =============================== -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
 
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,11 +21,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
 
-    <!-- Font Awesome -->
+
+    <!-- ==============================
+         FONT AWESOME
+    =============================== -->
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="../css/auth.css">
+
+    <!-- ==============================
+         CSS
+    =============================== -->
+
+    <link rel="stylesheet" href="../../css/auth.css">
 
 </head>
 
@@ -33,13 +45,14 @@
 
 
         <!-- ==============================
-             PARTIE GAUCHE
+             PRÉSENTATION
         =============================== -->
 
         <section class="auth-presentation">
 
 
             <div class="presentation-content">
+
 
                 <div class="university-icon">
 
@@ -54,19 +67,21 @@
 
 
                 <p>
-                    Bienvenue sur la plateforme
-                    de gestion universitaire.
+                    Créez votre compte étudiant
+                    et commencez votre parcours
+                    universitaire.
                 </p>
 
 
                 <div class="presentation-features">
 
+
                     <div class="feature">
 
-                        <i class="fa-solid fa-user-graduate"></i>
+                        <i class="fa-solid fa-user-plus"></i>
 
                         <span>
-                            Gestion des étudiants
+                            Création rapide du compte
                         </span>
 
                     </div>
@@ -74,10 +89,10 @@
 
                     <div class="feature">
 
-                        <i class="fa-solid fa-book-open"></i>
+                        <i class="fa-solid fa-shield-halved"></i>
 
                         <span>
-                            Gestion des formations
+                            Compte sécurisé
                         </span>
 
                     </div>
@@ -85,20 +100,23 @@
 
                     <div class="feature">
 
-                        <i class="fa-solid fa-file-signature"></i>
+                        <i class="fa-solid fa-calendar-check"></i>
 
                         <span>
-                            Gestion des inscriptions
+                            Réservation de votre place
                         </span>
 
                     </div>
+
 
                 </div>
+
 
             </div>
 
 
         </section>
+
 
 
         <!-- ==============================
@@ -111,33 +129,41 @@
             <div class="auth-card">
 
 
+                <!-- HEADER -->
+
                 <div class="auth-header">
+
 
                     <div class="mobile-logo">
 
-                        <i class="fa-solid fa-graduation-cap"></i>
+                        <i class="fa-solid fa-user-plus"></i>
 
                     </div>
 
 
                     <h2>
-                        Connexion
+                        Créer un compte
                     </h2>
 
 
                     <p>
-                        Connectez-vous à votre compte
+                        Inscrivez-vous pour commencer
                     </p>
+
 
                 </div>
 
 
-                <form id="connexionForm">
+
+                <!-- FORMULAIRE -->
+
+                <form id="inscriptionForm">
 
 
                     <!-- EMAIL -->
 
                     <div class="form-group">
+
 
                         <label for="email">
 
@@ -150,20 +176,25 @@
 
                         <div class="input-wrapper">
 
+
                             <i class="fa-solid fa-at input-icon"></i>
 
 
                             <input type="email" id="email" name="email" placeholder="exemple@email.com"
                                 autocomplete="email" required>
 
+
                         </div>
 
+
                     </div>
+
 
 
                     <!-- MOT DE PASSE -->
 
                     <div class="form-group">
+
 
                         <label for="password">
 
@@ -176,11 +207,12 @@
 
                         <div class="input-wrapper">
 
+
                             <i class="fa-solid fa-key input-icon"></i>
 
 
-                            <input type="password" id="password" name="password" placeholder="Votre mot de passe"
-                                autocomplete="current-password" required>
+                            <input type="password" id="password" name="password" placeholder="Créer un mot de passe"
+                                autocomplete="new-password" required>
 
 
                             <button type="button" id="togglePassword" class="toggle-password"
@@ -190,9 +222,51 @@
 
                             </button>
 
+
                         </div>
 
+
                     </div>
+
+
+
+                    <!-- CONFIRMATION -->
+
+                    <div class="form-group">
+
+
+                        <label for="confirmPassword">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            Confirmer le mot de passe
+
+                        </label>
+
+
+                        <div class="input-wrapper">
+
+
+                            <i class="fa-solid fa-key input-icon"></i>
+
+
+                            <input type="password" id="confirmPassword" name="confirmPassword"
+                                placeholder="Confirmer votre mot de passe" autocomplete="new-password" required>
+
+
+                            <button type="button" id="toggleConfirmPassword" class="toggle-password"
+                                aria-label="Afficher le mot de passe">
+
+                                <i class="fa-solid fa-eye"></i>
+
+                            </button>
+
+
+                        </div>
+
+
+                    </div>
+
 
 
                     <!-- MESSAGE -->
@@ -200,14 +274,15 @@
                     <div id="message" class="message"></div>
 
 
+
                     <!-- BOUTON -->
 
-                    <button type="submit" id="loginButton" class="btn-login">
+                    <button type="submit" id="registerButton" class="btn-login">
 
-                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <i class="fa-solid fa-user-plus"></i>
 
                         <span>
-                            Se connecter
+                            Créer mon compte
                         </span>
 
                     </button>
@@ -216,22 +291,25 @@
                 </form>
 
 
+
                 <!-- FOOTER -->
 
                 <div class="auth-footer">
 
+
                     <p>
-                        Vous n'avez pas encore de compte ?
+                        Vous avez déjà un compte ?
                     </p>
 
 
-                    <a href="inscription.html">
+                    <a href="connexion.html">
 
-                        <i class="fa-solid fa-user-plus"></i>
+                        <i class="fa-solid fa-right-to-bracket"></i>
 
-                        Créer un compte
+                        Se connecter
 
                     </a>
+
 
                 </div>
 
@@ -245,9 +323,12 @@
     </main>
 
 
-    <!-- JavaScript -->
 
-    <script src="../js/auth.js"></script>
+    <!-- ==============================
+         JAVASCRIPT
+    =============================== -->
+
+    <script src="../../js/register.js"></script>
 
 
 </body>

@@ -21,7 +21,7 @@ const token =
 if (!token) {
 
     window.location.href =
-        "../pages/connexion.html";
+        "../auth/connexion.html";
 
 }
 
@@ -62,7 +62,7 @@ if (
     localStorage.removeItem("user");
 
     window.location.href =
-        "../pages/connexion.html";
+        "../auth/connexion.html";
 
 }
 
@@ -213,7 +213,7 @@ async function chargerEtudiants() {
             );
 
             window.location.href =
-                "../pages/connexion.html";
+                "../auth/connexion.html";
 
             return;
 
@@ -599,7 +599,7 @@ logoutButton.addEventListener(
 
 
         window.location.href =
-            "../pages/connexion.html";
+            "../auth/connexion.html";
 
     }
 );

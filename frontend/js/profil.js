@@ -17,7 +17,7 @@ const token =
 if (!token) {
 
     window.location.href =
-        "../pages/connexion.html";
+        "../auth/connexion.html";
 
 }
 
@@ -457,7 +457,7 @@ document
             localStorage.removeItem("user");
 
             window.location.href =
-                "../pages/connexion.html";
+                "../auth/connexion.html";
 
         }
     );

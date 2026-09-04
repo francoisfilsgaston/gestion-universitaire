@@ -21,7 +21,7 @@ const token =
 if (!token) {
 
     window.location.href =
-        "../pages/connexion.html";
+        "../auth/connexion.html";
 
 }
 
@@ -62,7 +62,7 @@ if (
     localStorage.removeItem("user");
 
     window.location.href =
-        "../pages/connexion.html";
+        "../auth/connexion.html";
 
 }
 
@@ -359,7 +359,7 @@ if (logoutButton) {
 
 
             window.location.href =
-                "../pages/connexion.html";
+                "../auth/connexion.html";
 
         }
     );

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stages - Gestion universitaire</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="../../css/stages.css">
+    <link rel="stylesheet" href="../../css/admin-menu.css">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <div class="logo-text">
+                <h2>Gestion</h2>
+                <span>Universitaire</span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-item">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Tableau de bord</span>
+            </a>
+
+
+            <a href="etudiants.html" class="menu-item">
+                <i class="fa-solid fa-user-graduate"></i>
+                <span>Étudiants</span>
+            </a>
+
+
+            <a href="formations.html" class="menu-item">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Formations</span>
+            </a>
+
+
+            <a href="inscriptions.html" class="menu-item">
+                <i class="fa-solid fa-file-signature"></i>
+                <span>Inscriptions</span>
+            </a>
+
+
+            <a href="stages.html" class="menu-item active">
+                <i class="fa-solid fa-briefcase"></i>
+                <span>Stages</span>
+            </a>
+
+
+            <a href="evaluations.html" class="menu-item">
+                <i class="fa-solid fa-star"></i>
+                <span>Évaluations</span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <button id="logoutBtn" class="logout-btn">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                <span>Déconnexion</span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="page-title">
+
+                <h1>Stages</h1>
+
+                <p>
+                    Consultation des stages des étudiants
+                </p>
+
+            </div>
+
+
+            <div class="admin-profile">
+
+                <div class="notification-icon">
+                    <i class="fa-regular fa-bell"></i>
+                </div>
+
+
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+
+                <div class="profile-info">
+
+                    <strong id="adminName">
+                        Administrateur
+                    </strong>
+
+                    <span>Administrateur</span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- CONTENT -->
+
+        <section class="content">
+
+
+            <!-- STATISTIQUES -->
+
+            <div class="stats-container">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+
+                        <i class="fa-solid fa-briefcase"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>Total stages</span>
+
+                        <strong id="totalStages">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+
+                        <i class="fa-solid fa-spinner"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>En cours</span>
+
+                        <strong id="stagesEnCours">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>Terminés</span>
+
+                        <strong id="stagesTermines">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- TOOLBAR -->
+
+            <div class="toolbar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="text" id="searchInput"
+                        placeholder="Rechercher un étudiant, une entreprise ou un sujet...">
+
+                </div>
+
+
+                <button type="button" id="refreshBtn" class="refresh-btn">
+
+                    <i class="fa-solid fa-rotate"></i>
+
+                    Actualiser
+
+                </button>
+
+            </div>
+
+
+            <!-- TABLE -->
+
+            <div class="table-card">
+
+
+                <div class="table-header">
+
+                    <div>
+
+                        <h2>Liste des stages</h2>
+
+                        <p id="resultCount">
+                            0 stage
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ÉTUDIANT</th>
+
+                                <th>ENTREPRISE</th>
+
+                                <th>ENCADREUR</th>
+
+                                <th>SUJET</th>
+
+                                <th>PÉRIODE</th>
+
+                                <th>STATUT</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="stagesTableBody">
+
+                            <tr>
+
+                                <td colspan="6" class="loading">
+
+                                    <i class="fa-solid fa-spinner fa-spin"></i>
+
+                                    Chargement des stages...
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- NOTIFICATION -->
+
+    <div id="notification" class="notification-box">
+
+        <i id="notificationIcon" class="fa-solid fa-circle-check"></i>
+
+        <span id="notificationMessage"></span>
+
+    </div>
+
+
+    <script src="../../js/stages.js"></script>
+
+</body>
+
+</html>

@@ -1327,7 +1327,7 @@ logoutBtn.addEventListener(
 
 
         window.location.href =
-            "../pages/connexion.html";
+            "../auth/connexion.html";
 
     }
 );

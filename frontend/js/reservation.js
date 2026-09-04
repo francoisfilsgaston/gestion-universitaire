@@ -17,7 +17,7 @@ const token =
 if (!token) {
 
     window.location.href =
-        "../pages/connexion.html";
+        "../auth/connexion.html";
 
 }
 
@@ -341,7 +341,7 @@ document
 
 
             window.location.href =
-                "../pages/connexion.html";
+                "../auth/connexion.html";
 
         }
     );

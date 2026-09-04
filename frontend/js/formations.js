@@ -90,7 +90,7 @@ const userData =
 if (!token || !userData) {
 
     window.location.href =
-        "../connexion.html";
+        "../auth/connexion.html";
 
 }
 
@@ -109,7 +109,7 @@ try {
     localStorage.removeItem("user");
 
     window.location.href =
-        "../connexion.html";
+        "../auth/connexion.html";
 
 }
 
@@ -985,7 +985,7 @@ document
             );
 
             window.location.href =
-                "../connexion.html";
+                "../auth/connexion.html";
 
         }
     );

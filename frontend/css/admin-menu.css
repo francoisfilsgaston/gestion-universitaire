@@ -1,0 +1,178 @@
+/* Menu admin partage entre toutes les pages d'administration. */
+
+.sidebar {
+    width: 260px;
+    padding: 0;
+    background: #101827;
+    color: #ffffff;
+    border-right: 0;
+    font-family: "Poppins", sans-serif;
+}
+
+.main-content,
+.page-shell {
+    margin-left: 260px;
+}
+
+.sidebar-header {
+    height: 90px;
+    padding: 20px 25px;
+    border-bottom: 0;
+}
+
+.sidebar-header h2,
+.sidebar .logo h2 {
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.sidebar-header span,
+.sidebar .logo span {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.sidebar>.logo {
+    width: auto;
+    height: 90px;
+    padding: 20px 25px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.sidebar>.logo .logo-icon {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.sidebar-menu,
+.sidebar .menu {
+    padding: 20px 10px;
+    margin: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.menu-link,
+.menu-item,
+.sidebar .menu a {
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 0 20px;
+    margin: 0;
+    border-radius: 12px;
+    color: #9ca9bc;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color .25s ease, color .25s ease, transform .25s ease;
+}
+
+.menu-link i,
+.menu-item i,
+.sidebar .menu a i {
+    width: 22px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.menu-link:hover,
+.menu-item:hover,
+.sidebar .menu a:hover {
+    background: #1c2940;
+    color: #ffffff;
+    transform: translateX(2px);
+}
+
+.menu-link.active,
+.menu-item.active,
+.sidebar .menu a.active {
+    background: #2864e8;
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 8px 18px rgba(40, 100, 232, .22);
+}
+
+.menu-title {
+    margin: 17px 14px 4px;
+    color: #71809a;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .8px;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 20px;
+    border-top: 1px solid #263246;
+}
+
+.logout-btn,
+.logout-button {
+    color: #aab4c5;
+    background: transparent;
+    border: 0;
+    border-radius: 10px;
+    font-family: inherit;
+    transition: background-color .25s ease, color .25s ease;
+}
+
+.logout-btn:hover,
+.logout-button:hover {
+    background: #1c2940;
+    color: #ffffff;
+}
+
+@media (max-width: 1100px) {
+    .sidebar {
+        width: 220px;
+    }
+
+    .main-content,
+    .page-shell {
+        margin-left: 220px;
+    }
+}
+
+@media (max-width: 800px) {
+    .sidebar {
+        width: 70px;
+    }
+
+    .sidebar-header {
+        justify-content: center;
+        padding: 15px;
+    }
+
+    .sidebar-header>div:last-child,
+    .sidebar .logo>div:last-child,
+    .menu-link span,
+    .menu-item span,
+    .sidebar .menu a span,
+    .logout-btn span,
+    .logout-button span {
+        display: none;
+    }
+
+    .menu-link,
+    .menu-item,
+    .sidebar .menu a {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .menu-title {
+        display: none;
+    }
+
+    .main-content,
+    .page-shell {
+        margin-left: 70px;
+    }
+}
